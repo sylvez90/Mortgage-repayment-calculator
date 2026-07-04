@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mortgage Repayment Calculator</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ===============================
+         DECORATIVE BACKGROUND
+    ================================ -->
+
+    <div class="bg bg-quotes-top"></div>
+
+    <div class="bg bg-quotes-bottom"></div>
+
+    <div class="bg bg-arrow-left"></div>
+
+    <div class="bg bg-dots-right"></div>
+
+    <div class="bg bg-zigzag-bottom"></div>
+
+    <div class="bg bg-curly-left"></div>
+
+    <!-- ===============================
+         LIGHT BLUE PANEL
+    ================================ -->
+
+    <main class="page">
+      <div class="background-panel">
+
+        <!-- Calculator -->
+
+        <section class="calculator">
+
+            <!-- ===============================
+                 LEFT PANEL
+            ================================ -->
+
+            <section class="form-panel">
+
+                <header class="header">
+
+                    <h1>Mortgage Calculator</h1>
+
+                    <button
+                        id="clearBtn"
+                        type="button">
+
+                        Clear All
+
+                    </button>
+
+                </header>
+
+                <form
+                    id="mortgageForm"
+                    novalidate>
+
+                    <!-- Mortgage Amount -->
+
+                    <div class="field">
+
+                        <label for="amount">
+
+                            Mortgage Amount
+
+                        </label>
+
+                        <div class="input-box">
+
+                            <span class="prefix">£</span>
+
+                            <input
+                                id="amount"
+                                type="text"
+                                inputmode="numeric">
+
+                        </div>
+
+                        <small class="error">
+
+                            This field is required
+
+                        </small>
+
+                    </div>
+
+                    <!-- Two Inputs -->
+
+                    <div class="row">
+
+                        <div class="field">
+
+                            <label for="term">
+
+                                Mortgage Term
+
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    id="term"
+                                    type="number">
+
+                                <span class="suffix">
+
+                                    years
+
+                                </span>
+
+                            </div>
+
+                            <small class="error">
+
+                                This field is required
+
+                            </small>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="rate">
+
+                                Interest Rate
+
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    id="rate"
+                                    type="number"
+                                    step="0.01">
+
+                                <span class="suffix">
+
+                                    %
+
+                                </span>
+
+                            </div>
+
+                            <small class="error">
+
+                                This field is required
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mortgage Type -->
+
+                    <div class="field">
+
+                        <label>
+
+                            Mortgage Type
+
+                        </label>
+
+                        <div class="radio-group">
+
+                            <label class="radio-card">
+
+                                <input
+                                    type="radio"
+                                    name="type"
+                                    value="repayment">
+
+                                <span class="custom-radio"></span>
+
+                                Repayment
+
+                            </label>
+
+                            <label class="radio-card">
+
+                                <input
+                                    type="radio"
+                                    name="type"
+                                    value="interest">
+
+                                <span class="custom-radio"></span>
+
+                                Interest Only
+
+                            </label>
+
+                        </div>
+
+                        <small class="error">
+
+                            This field is required
+
+                        </small>
+
+                    </div>
+
+                    <!-- Button -->
+
+                    <button
+                        class="calculate-btn"
+                        type="submit">
+
+                        <i class="fa-solid fa-calculator"></i>
+
+                        Calculate Repayments
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- ===============================
+                 RIGHT PANEL
+            ================================ -->
+
+            <section class="results-panel">
+
+                <div
+                    id="emptyState"
+                    class="empty-state">
+
+                    <img
+                        src="images/illustration-empty.svg"
+                        alt="Illustration">
+
+                    <h2>
+
+                        Results shown here
+
+                    </h2>
+
+                    <p>
+
+                        Complete the form and click
+                        "calculate repayments"
+                        to see what your monthly repayments
+                        would be.
+
+                    </p>
+
+                </div>
+
+                <div
+                    id="resultsState"
+                    class="results-state hidden">
+
+                    <h2>
+
+                        Your results
+
+                    </h2>
+
+                    <p>
+
+                        Your results are shown below based on
+                        the information you provided.
+
+                    </p>
+
+                    <div class="results-card">
+
+                        <p>
+
+                            Your monthly repayments
+
+                        </p>
+
+                        <h3 id="monthlyRepayment">
+
+                            £0.00
+
+                        </h3>
+
+                        <hr>
+
+                        <p>
+
+                            Total you'll repay over the term
+
+                        </p>
+
+                        <h4 id="totalRepayment">
+
+                            £0.00
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+      </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
